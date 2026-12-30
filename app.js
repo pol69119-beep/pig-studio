@@ -53,8 +53,8 @@ async function download(){
   if(!navigator.onLine&&repo)throw Error('offline');
   let url='./'+archive;
   if(repo){
-   const response=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{signal:c.signal});
-   if(response.status===403||response.status===429){problem('GitHub временно ограничил запросы','Можно скачать архив напрямую со страницы релиза.',()=>location.assign('https://github.com/'+repo+'/releases/latest/download/'+archive));$('#retry').textContent='Скачать напрямую';return}
+   const response=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/v32',{signal:c.signal});
+   if(response.status===403||response.status===429){problem('GitHub временно ограничил запросы','Можно скачать архив напрямую со страницы релиза.',()=>location.assign('https://github.com/'+repo+'/releases/download/v32/'+archive));$('#retry').textContent='Скачать напрямую';return}
    else{
     if(!response.ok)throw Error(response.status===404?'pending':'network');
     const file=(await response.json()).assets.find(f=>f.name===archive&&f.state==='uploaded');

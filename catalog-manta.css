@@ -1,0 +1,32 @@
+.latest-ocean { padding-block: 1.5rem clamp(3rem, 6vw, 6rem); }
+.ocean-cover { background-color: #020d13; }
+.ocean-cover + .cover { margin-top: clamp(1.5rem, 3vw, 3rem); }
+.ocean-cover:before {
+  background: linear-gradient(90deg, #01070de6, #01101c80 38%, transparent 62%),
+              linear-gradient(0deg, #020b13bf, transparent 38%),
+              url("assets/manta/cover.webp") 50% 49% / cover no-repeat;
+  filter: none;
+}
+.ocean-cover h2 {
+  font-size: clamp(2.6rem, 4.65vw, 5rem);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .15em;
+}
+.ocean-cover .platform { color: #b6e7ec; }
+.ocean-cover p { max-width: min(32vw, 24rem); color: #eff8ff; }
+@media (max-width: 1280px) {
+  .ocean-cover:before {
+    background-image: linear-gradient(90deg,#01070eef,#01101b76 40%,transparent 66%),
+                      linear-gradient(0deg,#020b13af,transparent 35%), url("assets/manta/cover-md.webp");
+  }
+}
+@media (max-width: 790px) {
+  .ocean-cover { padding: 48vw 1.5rem 1.75rem; }
+  .ocean-cover:before {
+    background: linear-gradient(0deg, #020d13, transparent 36%), url("assets/manta/cover-md.webp") 74% center / cover no-repeat;
+    height: 56vw;
+  }
+  .ocean-cover p { max-width: 28rem; }
+  .ocean-cover .platform { line-height: 1.5; }
+}
